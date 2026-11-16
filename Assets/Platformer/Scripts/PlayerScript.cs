@@ -128,11 +128,19 @@ public class PlayerScript : MonoBehaviour
             //And toss me
             RB.AddForce(vel,ForceMode2D.Impulse);
         }
+        //Debug.Log("player hit: " + other.gameObject.name + " on frame: " + Time.frameCount);
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        //Debug.Log("colliding with: " + collision.gameObject.name + " on frame: " + Time.frameCount);
+        OnGround = true;
     }
 
     private void OnCollisionExit2D(Collision2D other)
     {
         //If I stop touching something solid, mark me as not being on the ground
         OnGround = false;
+        //Debug.Log("player left: " + other.gameObject.name + " on frame: " + Time.frameCount);
     }
 }
