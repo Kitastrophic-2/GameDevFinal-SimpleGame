@@ -2,15 +2,10 @@ using UnityEngine;
 
 public class StartScreenButton : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public GameObject StartButton;
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        if (StartButton.wasPressedThisFrame) ;
     }
 }
