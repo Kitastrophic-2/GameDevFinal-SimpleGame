@@ -12,38 +12,74 @@ public class PlayerScript : MonoBehaviour
 {
     public Rigidbody2D RB;
     public TextMeshPro HealthText;
+    public SpriteRenderer SR;
+    public Collider2D Coll;
+    public AudioSource AS;
+    
     public float Speed = 5;
+    public float JumpPower = 10;
+    public float Gravity = 3;
+    
     public int Score = 0;
     public int Health = 3;
+    
     public bool grounded;
+    public bool isGrounded;
+    
+    public bool OnGround = false;
+    public bool FacingLeft = false;
+    
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         UpdateHealth();
+        RB.gravityScale = Gravity;
     }
 
     void Update()
     {
+        Vector2 vel = RB.linearVelocity;
+        if (Keyboard.current.dKey.isPressed)
+        {
+            vel.x = Speed;
+            FacingLeft = false;
+        }
+        else if (Keyboard.current.aKey.isPressed)
+        {
+            vel.x = -Speed;
+            FacingLeft = true;
+        }
+        else
+        {
+            vel.x = 0;
+        }
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && CanJump())
+        {
+            vel.y = JumpPower;
+        }
+        RB.linearVelocity = vel;
     }
 
-    private Vector2 Move(float currentSpeed)
+
+    public void UpdateHealth()
     {
-        Vector2 vel = new Vector2(0, 0);
-       
-        if(Keyboard.current.aKey.isPressed)
-        {
-            vel.x = -currentSpeed;
-        }
-        if(Keyboard.current.dKey.isPressed)
-        {
-            vel.x = currentSpeed;
-        }
-        return vel;
+        HealthText.text = "Health:" + Health;
+    }
+    public void Die()
+    {
+        SceneManager.LoadScene("BadEnding");
     }
 
+
+    public bool CanJump()
+    {
+        return OnGround;
+    }
     private void OnCollisionEnter2D(Collision2D other)
     {
+        OnGround = true;
+        
         if (other.gameObject.CompareTag("Flame"))
         {
             Health--;
@@ -61,12 +97,15 @@ public class PlayerScript : MonoBehaviour
             Score++;
         }
     }
-    public void UpdateHealth()
+    void OnCollisionStay2D(Collision2D collision)
     {
-        HealthText.text = "Health:" + Health;
+        if(collision.gameObject.tag == "Boundary")
+        {
+            isGrounded = true;
+        }
     }
-    public void Die()
+    private void OnCollisionExit2D(Collision2D other)
     {
-        SceneManager.LoadScene("BadEnding");
+        OnGround = false;
     }
 }
