@@ -13,7 +13,6 @@ public class PlayerScript : MonoBehaviour
     public Rigidbody2D RB;
     public TextMeshPro HealthText;
     public SpriteRenderer SR;
-    public Collider2D Coll;
     public AudioSource AS;
     
     public float Speed = 5;
@@ -21,7 +20,7 @@ public class PlayerScript : MonoBehaviour
     public float Gravity = 3;
     
     public int Score = 0;
-    public int Health = 3;
+    public int Health = 1;
     
     public bool grounded;
     public bool isGrounded;
@@ -59,6 +58,7 @@ public class PlayerScript : MonoBehaviour
             vel.y = JumpPower;
         }
         RB.linearVelocity = vel;
+        SR.flipX = FacingLeft;
     }
 
 
@@ -99,7 +99,7 @@ public class PlayerScript : MonoBehaviour
     }
     void OnCollisionStay2D(Collision2D collision)
     {
-        if(collision.gameObject.tag == "Boundary")
+        if(collision.gameObject.tag == "Ground")
         {
             isGrounded = true;
         }

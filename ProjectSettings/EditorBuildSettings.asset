@@ -20,11 +20,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Vis Novel/Scenes/StartScreen.unity
     guid: 246661faee660384aa61fa72b5ab9bd3
-  - enabled: 1
+  - enabled: 0
     path: Assets/Vis Novel/Scenes/WASD Env..unity
     guid: 9052ed5c53f8adc4bb1383d85545503f
   - enabled: 1
     path: Assets/Vis Novel/Scenes/BadEnding.unity
     guid: 1ccbaf5f78b9c4644aadcacf55cdf6ef
+  - enabled: 1
+    path: Assets/Vis Novel/Scenes/Parkour.unity
+    guid: 92d2e54a1c0926a4d8028e42711e76d7
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

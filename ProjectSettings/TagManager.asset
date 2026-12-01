@@ -11,6 +11,7 @@ TagManager:
   - Exit
   - Flame
   - Key
+  - Ground
   layers:
   - Default
   - TransparentFX
