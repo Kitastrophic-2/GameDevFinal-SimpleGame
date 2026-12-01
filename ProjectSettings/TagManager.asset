@@ -4,14 +4,11 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - Platform
-  - VWall
-  - HWall
-  - Hazard
-  - Exit
   - Flame
   - Key
   - Ground
+  - Cage
+  - Barrier
   layers:
   - Default
   - TransparentFX
