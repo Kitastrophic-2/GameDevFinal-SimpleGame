@@ -17,7 +17,7 @@ public class PlayerScript : MonoBehaviour
     public AudioSource AS;
     
     public float Speed = 5;
-    public float JumpPower = 10;
+    public float JumpPower = 15;
     public float Gravity = 3;
     
     public int Score = 0;
