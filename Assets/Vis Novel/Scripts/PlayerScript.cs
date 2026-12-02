@@ -92,11 +92,9 @@ public class PlayerScript : MonoBehaviour
         }
 
         KeyScript key = other.gameObject.GetComponent<KeyScript>();
-        if (key != null && gameObject.tag == "Barrier")
+        if (key != null)
         {
             key.GetBumped();
-            Score++;
-            Destroy(gameObject);
         }
         
     }
