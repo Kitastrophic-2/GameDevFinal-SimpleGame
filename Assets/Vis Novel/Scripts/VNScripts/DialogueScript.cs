@@ -1,10 +1,11 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
+//all code in this script sourced from https://www.youtube.com/watch?v=8oTYabhj248
 
-//all code sourced from https://www.youtube.com/watch?v=8oTYabhj248
 public class DialogueScript : MonoBehaviour
 {
     public TextMeshProUGUI textComponent;
@@ -12,7 +13,6 @@ public class DialogueScript : MonoBehaviour
     public float textSpeed;
 
     private int index;
-
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

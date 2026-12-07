@@ -7,7 +7,7 @@ public class TeleportScript : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            SceneManager.LoadScene("Pest");
+            SceneManager.LoadScene("VisNovel");
         }
     }
 }
