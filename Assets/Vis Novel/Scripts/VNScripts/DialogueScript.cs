@@ -5,7 +5,7 @@ using TMPro;
 
 
 //all code sourced from https://www.youtube.com/watch?v=8oTYabhj248
-public class Dialogue : MonoBehaviour
+public class DialogueScript : MonoBehaviour
 {
     public TextMeshProUGUI textComponent;
     public string[] lines;
