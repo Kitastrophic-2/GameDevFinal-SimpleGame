@@ -1,70 +1,61 @@
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using TMPro;
-
-//all code in this script sourced from https://www.youtube.com/watch?v=8oTYabhj248
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class DialogueScript : MonoBehaviour
 {
-    public TextMeshProUGUI textComponent;
-    public string[] lines;
-    public float textSpeed;
+    public TextMeshPro Text;
+    public SpriteRenderer Character;
+
+    public List<DialogueLine> Lines;
+    public int Index = 0;
 
     private int index;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        textComponent.text = string.Empty;
-        StartDialogue();
+        ImprintLine();
     }
 
     // Update is called once per frame
     void Update()
     {
         //figure out how to replace mouse click with button
-        if(Input.GetButtonDown("NextButton"))
+        if(Input.GetButton("NextButton"))
         {
-            if (textComponent.text == lines[index])
-            {
-                NextLine();
-            }
-            else
-            {
-                StopAllCoroutines();
-                textComponent.text = lines[index];
-            }
+            Index++;
+            ImprintLine();
         }
     }
 
-    void StartDialogue()
+    public void ImprintLine()
     {
-        index = 0;
-        StartCoroutine(TypeLine());
+        DialogueLine current = Lines[Index];
+        Text.text = current.Text;
     }
 
-    IEnumerator TypeLine()
+    public void NextLine()
     {
-        foreach (char c in lines[index].ToCharArray())
-        {
-            textComponent.text += c;
-            yield return new WaitForSeconds(textSpeed);
-        }
+        Index++;
+        ImprintLine();
     }
 
-    void NextLine()
+    public void ChangeText(string t)
     {
-        if (index < lines.Length - 1)
-        {
-            index++;
-            textComponent.text = string.Empty;
-            StartCoroutine(TypeLine());
-        }
-        else
-        {
-            gameObject.SetActive(false);
-        }
+        Text.text = t;
+    }
+
+    [System.Serializable]
+    public class dialogueLine
+    {
+        public string Text;
+        public string Character;
+        public string Background;
     }
 }
