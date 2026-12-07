@@ -32,5 +32,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Vis Novel/Scenes/Pest.unity
     guid: 0f855278740ec8948a250f4921956c44
+  - enabled: 1
+    path: Assets/Vis Novel/Scenes/VisNovel.unity
+    guid: b1efd59f0218f134393ea33248374aa0
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

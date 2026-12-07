@@ -25,7 +25,7 @@ public class Dialogue : MonoBehaviour
     void Update()
     {
         //figure out how to replace mouse click with button
-        if(Input.GetMouseButtonDown(0))
+        if(Input.GetButtonDown("NextButton"))
         {
             if (textComponent.text == lines[index])
             {
