@@ -39,7 +39,7 @@ public class PlayerScript : MonoBehaviour
     {
         UpdateScore();
         RB.gravityScale = Gravity;
-        Cage = GameObject.FindGameObjectWithTag("Cage");
+        Cage.SetActive(false);
     }
 
     void Update()
@@ -65,11 +65,6 @@ public class PlayerScript : MonoBehaviour
         }
         RB.linearVelocity = vel;
         SR.flipX = FacingLeft;
-
-        if (Score >= 1)
-        {
- 
-        }
     }
 
     public void Die()
@@ -82,6 +77,7 @@ public class PlayerScript : MonoBehaviour
     {
         return OnGround;
     }
+    
     private void OnCollisionEnter2D(Collision2D other)
     {
         OnGround = true;
@@ -98,9 +94,14 @@ public class PlayerScript : MonoBehaviour
             Score++;
             UpdateScore();
         }
+
+        if (Score >= 1)
+        {
+            Cage.SetActive(true);
+        }
         
     }
-    void OnCollisionStay2D(Collision2D collision)
+    private void OnCollisionStay2D(Collision2D collision)
     {
         if(collision.gameObject.tag == "Ground")
         {
