@@ -101,11 +101,12 @@ public class PlayerScript : MonoBehaviour
         }
         
     }
-    private void OnCollisionStay2D(Collision2D collision)
+    private void OnCollisionStay2D(Collision2D other)
     {
-        if(collision.gameObject.tag == "Ground")
+        if(other.gameObject.tag == "Ground")
         {
             isGrounded = true;
+            OnGround = true;
         }
     }
     private void OnCollisionExit2D(Collision2D other)

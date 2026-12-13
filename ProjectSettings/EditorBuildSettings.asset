@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Vis Novel/Scenes/VisNovel.unity
     guid: b1efd59f0218f134393ea33248374aa0
+  - enabled: 1
+    path: Assets/Vis Novel/Scenes/End Game.unity
+    guid: c26c1b6de813b4042b8f8690d425be8d
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
