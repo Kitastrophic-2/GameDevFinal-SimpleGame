@@ -11,10 +11,6 @@ using UnityEngine.UI;
 public class DialogueScript : MonoBehaviour
 {
     public TextMeshPro Text;
-    public SpriteRenderer Character;
-
-    public Sprite Pest;
-    public Sprite You;
 
     public List<DialogueLine> Lines;
     public int Index = 0;
@@ -40,16 +36,8 @@ public class DialogueScript : MonoBehaviour
         }
         DialogueLine current = Lines[Index];
         Text.text = current.Text;
-        Character.sprite = GetCharacter(current.Character);
 
         
-    }
-
-    public Sprite GetCharacter(string who)
-    {
-        if (who == "Pest") return Pest;
-        if (who == "You") return You;
-        return Character.sprite;
     }
 
     public void NextLine()
@@ -67,6 +55,5 @@ public class DialogueScript : MonoBehaviour
     public class dialogueLine
     {
         public string Text;
-        public string Character;
     }
 }
